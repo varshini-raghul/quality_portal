@@ -1,6 +1,79 @@
-<mvc:View controllerName="quality.controller.Login"
+<mvc:View
+    controllerName="quality.controller.Login"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout">
+    <Page
+        showHeader="false"
+        backgroundDesign="Solid"
+        class="sapUiContentPadding loginPage">
+        <content>
+            <l:VerticalLayout
+                class="sapUiLargeMarginTop loginContainer"
+                width="100%">
+                <FlexBox
+                    justifyContent="Center"
+                    alignItems="Center"
+                    height="100%"
+                    width="100%">
+                    <VBox
+                        class="loginCard sapUiMediumMarginTop"
+                        width="400px">
+                        <!-- Header -->
+                        <VBox class="loginHeader" alignItems="Center">
+                            <core:Icon
+                                xmlns:core="sap.ui.core"
+                                src="sap-icon://quality-issue"
+                                size="3rem"
+                                color="#0854a0"
+                                class="sapUiSmallMarginBottom"/>
+                            <Title
+                                text="Quality Portal"
+                                level="H1"
+                                class="loginTitle"/>
+                            <Text
+                                text="SAP Quality Management"
+                                class="loginSubtitle sapUiTinyMarginTop"/>
+                        </VBox>
+                        
+                        <!-- Login Form -->
+                        <VBox class="sapUiMediumMarginTop loginForm">
+                            <Label text="Username" required="true" class="sapUiTinyMarginBottom"/>
+                            <Input
+                                id="usernameInput"
+                                placeholder="Enter your username"
+                                width="100%"
+                                class="sapUiSmallMarginBottom"
+                                submit="onLogin"/>
+                            
+                            <Label text="Password" required="true" class="sapUiTinyMarginBottom"/>
+                            <Input
+                                id="passwordInput"
+                                placeholder="Enter your password"
+                                type="Password"
+                                width="100%"
+                                class="sapUiSmallMarginBottom"
+                                submit="onLogin"/>
+                            
+                            <Button
+                                id="loginBtn"
+                                text="Login"
+                                type="Emphasized"
+                                width="100%"
+                                press="onLogin"
+                                class="sapUiMediumMarginTop loginButton"/>
+                        </VBox>
+                        
+                        <!-- Footer -->
+                        <VBox alignItems="Center" class="sapUiMediumMarginTop">
+                            <Text
+                                text="© 2024 SAP Quality Management Portal"
+                                class="loginFooter"/>
+                        </VBox>
+                    </VBox>
+                </FlexBox>
+            </l:VerticalLayout>
+        </content>
     </Page>
 </mvc:View>

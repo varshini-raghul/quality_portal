@@ -1,1 +1,275 @@
-/* Enter your custom styles here */
+/* ============================================
+   SAP UI5 Quality Portal - Custom Styles
+   ============================================ */
+
+/* ============================================
+   Login Page Styles
+   ============================================ */
+.loginPage {
+    background: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #2b6cb0 100%);
+    min-height: 100vh;
+}
+
+.loginContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.loginCard {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    max-width: 400px;
+    width: 100%;
+}
+
+.loginHeader {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.loginTitle {
+    color: #1a365d !important;
+    font-weight: 600 !important;
+    font-size: 1.75rem !important;
+}
+
+.loginSubtitle {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.loginForm .sapMLabel {
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.loginForm .sapMInput {
+    margin-bottom: 0.5rem;
+}
+
+.loginButton {
+    margin-top: 1rem !important;
+    height: 44px !important;
+    font-size: 1rem !important;
+    border-radius: 8px !important;
+}
+
+.loginFooter {
+    color: #a0aec0;
+    font-size: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* ============================================
+   Dashboard Styles
+   ============================================ */
+.dashboardPage {
+    background: #f7fafc;
+}
+
+.dashboardWelcome {
+    color: #1a365d !important;
+    font-weight: 600 !important;
+}
+
+.dashboardSubtext {
+    color: #718096;
+}
+
+.tilesWrapper {
+    padding: 1rem;
+    max-width: 1200px;
+}
+
+.dashboardTile {
+    width: 280px !important;
+    height: 180px !important;
+    margin: 0.75rem !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.dashboardTile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Tile colors */
+#inspectionLotsTile {
+    background: linear-gradient(135deg, #3182ce 0%, #2b6cb0 100%) !important;
+}
+
+#resultRecordingTile {
+    background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%) !important;
+}
+
+#usageDecisionTile {
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%) !important;
+}
+
+.dashboardTile .sapMGTHdrTxt {
+    color: white !important;
+}
+
+.dashboardTile .sapMGTSubHdrTxt {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ============================================
+   Table Styles
+   ============================================ */
+.sapMList .sapMListTblRow:hover {
+    background-color: #ebf8ff !important;
+}
+
+.sapMListTblHeader {
+    background-color: #edf2f7 !important;
+}
+
+.sapMListTblHeader .sapMText {
+    font-weight: 600 !important;
+    color: #2d3748 !important;
+}
+
+/* ============================================
+   Panel Styles
+   ============================================ */
+.sapMPanel {
+    border-radius: 8px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+.sapMPanelHdr {
+    background-color: #f7fafc !important;
+    font-weight: 600 !important;
+}
+
+/* ============================================
+   Form Styles
+   ============================================ */
+.selectedLotInfo {
+    background-color: #f7fafc;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #3182ce;
+}
+
+/* ============================================
+   Status Colors
+   ============================================ */
+.statusApproved {
+    color: #38a169 !important;
+}
+
+.statusRejected {
+    color: #e53e3e !important;
+}
+
+.statusPending {
+    color: #ed8936 !important;
+}
+
+/* ============================================
+   Decision Radio Buttons
+   ============================================ */
+.decisionApproved .sapMRbB {
+    border-color: #38a169 !important;
+}
+
+.decisionApproved .sapMRbBSel {
+    background-color: #38a169 !important;
+}
+
+.decisionRejected .sapMRbB {
+    border-color: #e53e3e !important;
+}
+
+.decisionRejected .sapMRbBSel {
+    background-color: #e53e3e !important;
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+@media screen and (max-width: 768px) {
+    .loginCard {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .dashboardTile {
+        width: 100% !important;
+        max-width: 320px !important;
+    }
+    
+    .tilesWrapper {
+        flex-direction: column !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .loginCard {
+        padding: 1rem;
+    }
+    
+    .loginTitle {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.textCenter {
+    text-align: center;
+}
+
+.fontBold {
+    font-weight: 600;
+}
+
+.borderRadius8 {
+    border-radius: 8px;
+}
+
+/* ============================================
+   Message Strip Enhancements
+   ============================================ */
+.sapMMessageStrip {
+    border-radius: 6px !important;
+}
+
+/* ============================================
+   Button Enhancements
+   ============================================ */
+.sapMBtn.sapMBtnEmphasized {
+    border-radius: 6px !important;
+}
+
+.sapMBtn:hover {
+    opacity: 0.9;
+}
+
+/* ============================================
+   Toolbar Styles
+   ============================================ */
+.sapMTB {
+    background-color: transparent !important;
+}
+
+/* ============================================
+   Generic Tile Content
+   ============================================ */
+.sapMGenericTile .sapMNCValue {
+    color: white !important;
+}
+
+.sapMGenericTile .sapMNCValueScr {
+    color: white !important;
+}

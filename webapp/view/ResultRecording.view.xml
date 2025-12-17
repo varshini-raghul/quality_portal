@@ -1,0 +1,196 @@
+<mvc:View
+    controllerName="quality.controller.ResultRecording"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page
+        id="resultRecordingPage"
+        title="Result Recording"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        class="sapUiContentPadding">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        icon="sap-icon://nav-back"
+                        press="onNavBack"
+                        type="Transparent"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Result Recording"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <!-- Lot Selection Panel -->
+                <Panel
+                    id="lotSelectionPanel"
+                    headerText="Select Inspection Lot"
+                    expandable="true"
+                    expanded="{view>/showLotList}">
+                    <content>
+                        <List
+                            id="lotList"
+                            items="{/Z_QP_INSPECTION_789}"
+                            mode="SingleSelectMaster"
+                            selectionChange="onLotSelect"
+                            growing="true"
+                            growingThreshold="10">
+                            <headerToolbar>
+                                <Toolbar>
+                                    <SearchField
+                                        width="100%"
+                                        search="onSearchLot"
+                                        placeholder="Search inspection lots"/>
+                                </Toolbar>
+                            </headerToolbar>
+                            <items>
+                                <StandardListItem
+                                    title="{InspectionLot} - {MaterialDesc}"
+                                    description="Plant: {Plant} | Qty: {LotQuantity} {UoM}"
+                                    info="{= ${UsageDecisionCode} === 'A' ? 'Approved' : (${UsageDecisionCode} === 'R' ? 'Rejected' : 'Pending')}"
+                                    infoState="{= ${UsageDecisionCode} === 'A' ? 'Success' : (${UsageDecisionCode} === 'R' ? 'Error' : 'Warning')}"
+                                    type="Active"/>
+                            </items>
+                        </List>
+                    </content>
+                </Panel>
+                
+                <!-- Result Recording Form -->
+                <Panel
+                    id="resultPanel"
+                    headerText="Record Results"
+                    visible="{view>/showResultForm}"
+                    class="sapUiSmallMarginTop">
+                    <content>
+                        <!-- Selected Lot Info -->
+                        <VBox class="sapUiSmallMargin selectedLotInfo">
+                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                <core:Icon src="sap-icon://inspection" size="1.5rem" class="sapUiSmallMarginEnd"/>
+                                <Title text="Lot: {selectedLot>/InspectionLot}" level="H4"/>
+                            </HBox>
+                            <ObjectStatus
+                                id="lotStatus"
+                                text="{= ${selectedLot>/UsageDecisionCode} === 'A' ? 'Decision Made - Approved' : (${selectedLot>/UsageDecisionCode} === 'R' ? 'Decision Made - Rejected' : 'Pending Decision')}"
+                                state="{= ${selectedLot>/UsageDecisionCode} === 'A' ? 'Success' : (${selectedLot>/UsageDecisionCode} === 'R' ? 'Error' : 'Warning')}"
+                                class="sapUiSmallMarginBottom"/>
+                            <MessageStrip
+                                id="readOnlyMessage"
+                                text="This lot has a usage decision. Results are read-only."
+                                type="Information"
+                                visible="{= ${selectedLot>/UsageDecisionCode} !== '' &amp;&amp; ${selectedLot>/UsageDecisionCode} !== 'PENDING'}"
+                                showIcon="true"
+                                class="sapUiSmallMarginBottom"/>
+                        </VBox>
+                        
+                        <!-- Lot Details -->
+                        <f:SimpleForm
+                            id="lotDetailsForm"
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            singleContainerFullSize="false"
+                            class="sapUiSmallMarginTop">
+                            <f:content>
+                                <core:Title text="Lot Information"/>
+                                <Label text="Material Number"/>
+                                <Text text="{selectedLot>/MaterialNumber}"/>
+                                <Label text="Material Description"/>
+                                <Text text="{selectedLot>/MaterialDesc}"/>
+                                <Label text="Plant"/>
+                                <Text text="{selectedLot>/Plant}"/>
+                                <Label text="Lot Quantity"/>
+                                <Text text="{selectedLot>/LotQuantity} {selectedLot>/UoM}"/>
+                            </f:content>
+                        </f:SimpleForm>
+                        
+                        <!-- Result Entry Form -->
+                        <f:SimpleForm
+                            id="resultEntryForm"
+                            editable="{view>/isEditable}"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            class="sapUiMediumMarginTop">
+                            <f:content>
+                                <core:Title text="Stock Distribution"/>
+                                <Label text="Unrestricted Stock" required="{view>/isEditable}"/>
+                                <Input
+                                    id="unrestrictedInput"
+                                    value="{results>/UnrestrictedStock}"
+                                    type="Number"
+                                    enabled="{view>/isEditable}"
+                                    placeholder="Enter quantity"
+                                    liveChange="onQuantityChange"/>
+                                
+                                <Label text="Blocked Stock"/>
+                                <Input
+                                    id="blockedInput"
+                                    value="{results>/BlockedStock}"
+                                    type="Number"
+                                    enabled="{view>/isEditable}"
+                                    placeholder="Enter quantity"
+                                    liveChange="onQuantityChange"/>
+                                
+                                <Label text="Production Stock"/>
+                                <Input
+                                    id="productionInput"
+                                    value="{results>/ProductionStock}"
+                                    type="Number"
+                                    enabled="{view>/isEditable}"
+                                    placeholder="Enter quantity"
+                                    liveChange="onQuantityChange"/>
+                                
+                                <core:Title text="Summary"/>
+                                <Label text="Total Recorded"/>
+                                <ObjectNumber
+                                    id="totalRecorded"
+                                    number="{results>/TotalRecorded}"
+                                    unit="{selectedLot>/UoM}"
+                                    emphasized="true"/>
+                                
+                                <Label text="Remaining"/>
+                                <ObjectNumber
+                                    id="remaining"
+                                    number="{results>/Remaining}"
+                                    unit="{selectedLot>/UoM}"
+                                    state="{= ${results>/Remaining} === 0 ? 'Success' : 'Warning'}"/>
+                            </f:content>
+                        </f:SimpleForm>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <footer>
+            <OverflowToolbar visible="{view>/showResultForm}">
+                <ToolbarSpacer/>
+                <Button
+                    id="clearBtn"
+                    text="Clear"
+                    press="onClear"
+                    enabled="{view>/isEditable}"/>
+                <Button
+                    id="saveBtn"
+                    text="Save Results"
+                    type="Emphasized"
+                    press="onSave"
+                    enabled="{view>/isEditable}"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

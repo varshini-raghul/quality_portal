@@ -1,0 +1,109 @@
+<mvc:View
+    controllerName="quality.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page
+        id="dashboardPage"
+        title="Quality Portal - Dashboard"
+        showNavButton="false"
+        class="sapUiContentPadding dashboardPage">
+        <customHeader>
+            <Bar>
+                <contentMiddle>
+                    <Title text="Quality Portal Dashboard"/>
+                </contentMiddle>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://log"
+                        tooltip="Logout"
+                        press="onLogout"
+                        type="Transparent"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <content>
+            <VBox
+                class="sapUiLargeMarginTop"
+                alignItems="Center">
+                <!-- Welcome Message -->
+                <VBox alignItems="Center" class="sapUiMediumMarginBottom">
+                    <Title
+                        text="Welcome to Quality Management"
+                        level="H2"
+                        class="dashboardWelcome"/>
+                    <Text
+                        text="Select an option below to get started"
+                        class="sapUiSmallMarginTop dashboardSubtext"/>
+                </VBox>
+                
+                <!-- Tiles Container -->
+                <FlexBox
+                    id="tilesContainer"
+                    justifyContent="Center"
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="sapUiMediumMarginTop tilesWrapper">
+                    
+                    <!-- Inspection Lots Tile -->
+                    <GenericTile
+                        id="inspectionLotsTile"
+                        header="Inspection Lots"
+                        subheader="View and manage inspection lots"
+                        press="onInspectionLotsPress"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom dashboardTile">
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{dashboard>/inspectionCount}"
+                                        icon="sap-icon://inspection"
+                                        valueColor="Neutral"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                    
+                    <!-- Result Recording Tile -->
+                    <GenericTile
+                        id="resultRecordingTile"
+                        header="Result Recording"
+                        subheader="Record inspection results"
+                        press="onResultRecordingPress"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom dashboardTile">
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{dashboard>/pendingCount}"
+                                        icon="sap-icon://write-new-document"
+                                        valueColor="Critical"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                    
+                    <!-- Usage Decision Tile -->
+                    <GenericTile
+                        id="usageDecisionTile"
+                        header="Usage Decision"
+                        subheader="Make usage decisions"
+                        press="onUsageDecisionPress"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom dashboardTile">
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{dashboard>/decisionCount}"
+                                        icon="sap-icon://accept"
+                                        valueColor="Good"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                    
+                </FlexBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

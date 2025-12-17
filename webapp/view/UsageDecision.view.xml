@@ -1,0 +1,221 @@
+<mvc:View
+    controllerName="quality.controller.UsageDecision"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page
+        id="usageDecisionPage"
+        title="Usage Decision"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        class="sapUiContentPadding">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        icon="sap-icon://nav-back"
+                        press="onNavBack"
+                        type="Transparent"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Usage Decision"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <!-- Lot Selection Panel -->
+                <Panel
+                    id="lotSelectionPanel"
+                    headerText="Select Inspection Lot"
+                    expandable="true"
+                    expanded="{view>/showLotList}">
+                    <content>
+                        <List
+                            id="lotList"
+                            items="{/Z_QP_INSPECTION_789}"
+                            mode="SingleSelectMaster"
+                            selectionChange="onLotSelect"
+                            growing="true"
+                            growingThreshold="10">
+                            <headerToolbar>
+                                <Toolbar>
+                                    <SearchField
+                                        width="100%"
+                                        search="onSearchLot"
+                                        placeholder="Search inspection lots"/>
+                                </Toolbar>
+                            </headerToolbar>
+                            <items>
+                                <StandardListItem
+                                    title="{InspectionLot} - {MaterialDesc}"
+                                    description="Plant: {Plant} | Qty: {LotQuantity} {UoM}"
+                                    info="{= ${UsageDecisionCode} === 'A' ? 'Approved' : (${UsageDecisionCode} === 'R' ? 'Rejected' : 'Pending')}"
+                                    infoState="{= ${UsageDecisionCode} === 'A' ? 'Success' : (${UsageDecisionCode} === 'R' ? 'Error' : 'Warning')}"
+                                    type="Active"/>
+                            </items>
+                        </List>
+                    </content>
+                </Panel>
+                
+                <!-- Usage Decision Form -->
+                <Panel
+                    id="decisionPanel"
+                    headerText="Make Usage Decision"
+                    visible="{view>/showDecisionForm}"
+                    class="sapUiSmallMarginTop">
+                    <content>
+                        <!-- Selected Lot Info -->
+                        <VBox class="sapUiSmallMargin">
+                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                <core:Icon src="sap-icon://accept" size="1.5rem" class="sapUiSmallMarginEnd"/>
+                                <Title text="Lot: {selectedLot>/InspectionLot}" level="H4"/>
+                            </HBox>
+                            
+                            <!-- Decision Already Made Message -->
+                            <MessageStrip
+                                id="decisionMadeMessage"
+                                text="Usage decision has already been made for this lot."
+                                type="Information"
+                                visible="{view>/isDecisionMade}"
+                                showIcon="true"
+                                class="sapUiSmallMarginBottom"/>
+                            
+                            <!-- Validation Error Message -->
+                            <MessageStrip
+                                id="validationMessage"
+                                text="Cannot make decision: Total recorded quantity does not match lot quantity."
+                                type="Error"
+                                visible="{view>/showValidationError}"
+                                showIcon="true"
+                                class="sapUiSmallMarginBottom"/>
+                        </VBox>
+                        
+                        <!-- Lot Details -->
+                        <f:SimpleForm
+                            id="lotDetailsForm"
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            singleContainerFullSize="false">
+                            <f:content>
+                                <core:Title text="Lot Information"/>
+                                <Label text="Material Number"/>
+                                <Text text="{selectedLot>/MaterialNumber}"/>
+                                <Label text="Material Description"/>
+                                <Text text="{selectedLot>/MaterialDesc}"/>
+                                <Label text="Plant"/>
+                                <Text text="{selectedLot>/Plant}"/>
+                                <Label text="Inspection Type"/>
+                                <Text text="{selectedLot>/InspectionType}"/>
+                            </f:content>
+                        </f:SimpleForm>
+                        
+                        <!-- Quantity Summary -->
+                        <f:SimpleForm
+                            id="quantitySummaryForm"
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            class="sapUiMediumMarginTop">
+                            <f:content>
+                                <core:Title text="Quantity Summary"/>
+                                <Label text="Lot Quantity"/>
+                                <ObjectNumber
+                                    number="{selectedLot>/LotQuantity}"
+                                    unit="{selectedLot>/UoM}"
+                                    emphasized="true"/>
+                                
+                                <Label text="Unrestricted Stock"/>
+                                <ObjectNumber
+                                    number="{results>/UnrestrictedStock}"
+                                    unit="{selectedLot>/UoM}"/>
+                                
+                                <Label text="Blocked Stock"/>
+                                <ObjectNumber
+                                    number="{results>/BlockedStock}"
+                                    unit="{selectedLot>/UoM}"/>
+                                
+                                <Label text="Production Stock"/>
+                                <ObjectNumber
+                                    number="{results>/ProductionStock}"
+                                    unit="{selectedLot>/UoM}"/>
+                                
+                                <Label text="Total Recorded"/>
+                                <ObjectNumber
+                                    number="{results>/TotalRecorded}"
+                                    unit="{selectedLot>/UoM}"
+                                    state="{= ${results>/TotalRecorded} === ${selectedLot>/LotQuantity} ? 'Success' : 'Error'}"/>
+                                
+                                <Label text="Validation Status"/>
+                                <ObjectStatus
+                                    text="{= ${results>/TotalRecorded} === ${selectedLot>/LotQuantity} ? 'Valid - Ready for Decision' : 'Invalid - Quantities do not match'}"
+                                    state="{= ${results>/TotalRecorded} === ${selectedLot>/LotQuantity} ? 'Success' : 'Error'}"
+                                    icon="{= ${results>/TotalRecorded} === ${selectedLot>/LotQuantity} ? 'sap-icon://accept' : 'sap-icon://decline'}"/>
+                            </f:content>
+                        </f:SimpleForm>
+                        
+                        <!-- Decision Selection -->
+                        <VBox
+                            visible="{view>/canMakeDecision}"
+                            class="sapUiMediumMarginTop sapUiSmallMargin">
+                            <core:Title text="Select Decision" class="sapUiSmallMarginBottom"/>
+                            <RadioButtonGroup
+                                id="decisionGroup"
+                                columns="2"
+                                selectedIndex="-1"
+                                select="onDecisionSelect">
+                                <buttons>
+                                    <RadioButton
+                                        id="approvedRadio"
+                                        text="Approved"
+                                        class="decisionApproved"/>
+                                    <RadioButton
+                                        id="rejectedRadio"
+                                        text="Rejected"
+                                        class="decisionRejected"/>
+                                </buttons>
+                            </RadioButtonGroup>
+                        </VBox>
+                        
+                        <!-- Current Decision Display (for already decided lots) -->
+                        <VBox
+                            visible="{view>/isDecisionMade}"
+                            class="sapUiMediumMarginTop sapUiSmallMargin">
+                            <Label text="Current Decision"/>
+                            <ObjectStatus
+                                text="{= ${selectedLot>/UsageDecisionCode} === 'A' ? 'Approved' : 'Rejected'}"
+                                state="{= ${selectedLot>/UsageDecisionCode} === 'A' ? 'Success' : 'Error'}"
+                                icon="{= ${selectedLot>/UsageDecisionCode} === 'A' ? 'sap-icon://accept' : 'sap-icon://decline'}"/>
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <footer>
+            <OverflowToolbar visible="{view>/showDecisionForm}">
+                <ToolbarSpacer/>
+                <Button
+                    id="cancelBtn"
+                    text="Cancel"
+                    press="onCancel"/>
+                <Button
+                    id="submitBtn"
+                    text="Submit Decision"
+                    type="Emphasized"
+                    press="onSubmitDecision"
+                    enabled="{view>/canSubmit}"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

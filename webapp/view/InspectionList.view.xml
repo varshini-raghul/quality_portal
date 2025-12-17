@@ -1,0 +1,108 @@
+<mvc:View
+    controllerName="quality.controller.InspectionList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page
+        id="inspectionListPage"
+        title="Inspection Lots"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        class="sapUiContentPadding">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        icon="sap-icon://nav-back"
+                        press="onNavBack"
+                        type="Transparent"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Inspection Lots"/>
+                </contentMiddle>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://refresh"
+                        tooltip="Refresh"
+                        press="onRefresh"
+                        type="Transparent"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <content>
+            <Table
+                id="inspectionTable"
+                items="{/Z_QP_INSPECTION_789}"
+                growing="true"
+                growingThreshold="20"
+                mode="SingleSelectMaster"
+                selectionChange="onItemSelect"
+                class="sapUiSmallMarginTop">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Inspection Lot List"/>
+                        <ToolbarSpacer/>
+                        <SearchField
+                            id="searchField"
+                            width="300px"
+                            search="onSearch"
+                            placeholder="Search by Lot or Material"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column width="12%">
+                        <Text text="Inspection Lot"/>
+                    </Column>
+                    <Column width="12%">
+                        <Text text="Material"/>
+                    </Column>
+                    <Column width="18%" minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Description"/>
+                    </Column>
+                    <Column width="8%" minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Plant"/>
+                    </Column>
+                    <Column width="10%" minScreenWidth="Desktop" demandPopin="true">
+                        <Text text="Insp. Type"/>
+                    </Column>
+                    <Column width="10%" minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Created"/>
+                    </Column>
+                    <Column width="10%" hAlign="End">
+                        <Text text="Lot Qty"/>
+                    </Column>
+                    <Column width="6%" hAlign="Center">
+                        <Text text="UoM"/>
+                    </Column>
+                    <Column width="14%" hAlign="Center">
+                        <Text text="Status"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press="onItemPress">
+                        <cells>
+                            <Text text="{InspectionLot}"/>
+                            <Text text="{MaterialNumber}"/>
+                            <Text text="{MaterialDesc}"/>
+                            <Text text="{Plant}"/>
+                            <Text text="{InspectionType}"/>
+                            <Text text="{
+                                path: 'CreatedDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: { style: 'medium' }
+                            }"/>
+                            <ObjectNumber
+                                number="{LotQuantity}"
+                                emphasized="false"/>
+                            <Text text="{UoM}"/>
+                            <ObjectStatus
+                                text="{= ${UsageDecisionCode} === 'A' ? 'Approved' : (${UsageDecisionCode} === 'R' ? 'Rejected' : 'Pending')}"
+                                state="{= ${UsageDecisionCode} === 'A' ? 'Success' : (${UsageDecisionCode} === 'R' ? 'Error' : 'Warning')}"
+                                icon="{= ${UsageDecisionCode} === 'A' ? 'sap-icon://accept' : (${UsageDecisionCode} === 'R' ? 'sap-icon://decline' : 'sap-icon://pending')}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

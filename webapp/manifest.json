@@ -16,21 +16,17 @@
       "toolsId": "a7bdc0d8-7d22-4969-bbc1-cfb9f17e498b"
     },
     "dataSources": {
-      "ZCL_QP_789_CDS_VAN": {
-        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZCL_QP_789_CDS_VAN',Version='0001')/$value/",
-        "type": "ODataAnnotation",
-        "settings": {
-          "localUri": "localService/mainService/ZCL_QP_789_CDS_VAN.xml"
-        }
-      },
-      "mainService": {
+      "loginService": {
         "uri": "/sap/opu/odata/sap/ZCL_QP_789_CDS/",
         "type": "OData",
         "settings": {
-          "annotations": [
-            "ZCL_QP_789_CDS_VAN"
-          ],
-          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "inspectionService": {
+        "uri": "/sap/opu/odata/sap/Z_QP_INSPECTION_789_CDS/",
+        "type": "OData",
+        "settings": {
           "odataVersion": "2.0"
         }
       }
@@ -58,7 +54,8 @@
       "minUI5Version": "1.120.14",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
       }
     },
     "contentDensities": {
@@ -72,10 +69,20 @@
           "bundleName": "quality.i18n.i18n"
         }
       },
+      "login": {
+        "dataSource": "loginService",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      },
       "": {
-        "dataSource": "mainService",
+        "dataSource": "inspectionService",
+        "type": "sap.ui.model.odata.v2.ODataModel",
         "preload": true,
-        "settings": {}
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
       }
     },
     "resources": {
@@ -100,9 +107,51 @@
       "routes": [
         {
           "name": "RouteLogin",
-          "pattern": ":?query:",
+          "pattern": "",
           "target": [
             "TargetLogin"
+          ]
+        },
+        {
+          "name": "RouteDashboard",
+          "pattern": "dashboard",
+          "target": [
+            "TargetDashboard"
+          ]
+        },
+        {
+          "name": "RouteInspectionList",
+          "pattern": "inspectionlist",
+          "target": [
+            "TargetInspectionList"
+          ]
+        },
+        {
+          "name": "RouteResultRecording",
+          "pattern": "resultrecording/{inspectionLot}",
+          "target": [
+            "TargetResultRecording"
+          ]
+        },
+        {
+          "name": "RouteResultRecordingList",
+          "pattern": "resultrecording",
+          "target": [
+            "TargetResultRecording"
+          ]
+        },
+        {
+          "name": "RouteUsageDecision",
+          "pattern": "usagedecision/{inspectionLot}",
+          "target": [
+            "TargetUsageDecision"
+          ]
+        },
+        {
+          "name": "RouteUsageDecisionList",
+          "pattern": "usagedecision",
+          "target": [
+            "TargetUsageDecision"
           ]
         }
       ],
@@ -110,6 +159,22 @@
         "TargetLogin": {
           "id": "Login",
           "name": "Login"
+        },
+        "TargetDashboard": {
+          "id": "Dashboard",
+          "name": "Dashboard"
+        },
+        "TargetInspectionList": {
+          "id": "InspectionList",
+          "name": "InspectionList"
+        },
+        "TargetResultRecording": {
+          "id": "ResultRecording",
+          "name": "ResultRecording"
+        },
+        "TargetUsageDecision": {
+          "id": "UsageDecision",
+          "name": "UsageDecision"
         }
       }
     },
